@@ -6,7 +6,7 @@ import { isLang } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 
 const METHODS: Record<string, string> = {
-  contraentrega: "Contra entrega",
+  contraentrega: "Contraentrega (coordinar por WhatsApp según la ciudad)",
   transferencia: "Transferencia Nequi / Bre-B (pendiente de comprobante)",
   confirmar: "Confirmar el pago por WhatsApp",
 };

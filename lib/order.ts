@@ -48,6 +48,7 @@ export function parseOrder(body: { lines?: unknown; buyer?: Record<string, unkno
   if (!valid) return { error: "Revisa los datos de envío.", status: 400 };
 
   const subtotal = lines.reduce((n, l) => n + l.unitPrice * l.qty, 0);
-  const shipping = shippingFor(subtotal);
+  const kinds = lines.map((l) => getProduct(l.slug)?.kind ?? "");
+  const shipping = shippingFor(kinds, buyer.region);
   return { order: { reference, lines, subtotal, shipping, total: subtotal + shipping, buyer } };
 }

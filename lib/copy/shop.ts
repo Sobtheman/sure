@@ -20,9 +20,9 @@ const es = {
   // Página de la tienda
   shopPage: {
     metaTitle: "Tienda",
-    metaDescription: "Colección Disidencia de SURE: camisetas blanca y gris, hoodie y zip hoodie negros. Envío gratis siempre y pago contra entrega.",
+    metaDescription: "Colección Disidencia de SURE: camisetas blanca y gris, hoodie y zip hoodie negros. Envío gratis en Bogotá y con hoodie + camiseta.",
     kicker: "Colección",
-    intro: "Camisetas y hoodies. Envío gratis a toda Colombia, siempre.",
+    intro: "Camisetas y hoodies. Envío gratis en Bogotá, y a toda Colombia si llevas hoodie + camiseta.",
     piecesLabel: "Prendas",
     lookbook: "Lookbook",
     tapToZoom: "Toca una foto para ampliar",
@@ -71,8 +71,8 @@ const es = {
     description: "Descripción",
     detailsCare: "Detalles y cuidado",
     shippingTitle: "Envíos y cambios",
-    shippingText: (days: number) =>
-      `Envío gratis siempre, a cualquier ciudad de Colombia. Pagas contra entrega, por Nequi o llave Bre-B, o te confirmamos el pago por WhatsApp. Te llega en ${days} días hábiles o menos.`,
+    shippingText: (days: number, fee: string) =>
+      `Envío gratis en Bogotá; al resto de Colombia, ${fee}. Si llevas hoodie + camiseta, el envío es gratis a toda Colombia. Pagas por Nequi o llave Bre-B, o lo coordinamos por WhatsApp. Te llega en ${days} días hábiles o menos.`,
     exchangeText: (days: number) =>
       `¿No te quedó? Cambias la talla dentro de los ${days} días siguientes a la entrega, con la prenda sin uso y con sus etiquetas.`,
     shippingLink: "Ver envíos y cambios",
@@ -92,10 +92,10 @@ const es = {
   },
   // Lo que hace fácil comprar
   selling: {
-    freeShipping: "Envío gratis siempre",
-    freeShippingNote: "A toda Colombia",
-    cashOnDelivery: "Pago contra entrega",
-    cashOnDeliveryNote: "Pagas cuando te llega",
+    bogota: "Envío gratis en Bogotá",
+    bogotaNote: (fee: string) => `Al resto del país, ${fee}`,
+    combo: "Hoodie + camiseta",
+    comboNote: "Envío gratis a toda Colombia",
     delivery: (days: number) => `Llega en ${days} días hábiles o menos`,
     deliveryNote: "Te mandamos la guía",
     exchanges: "Cambios de talla sin enredos",
@@ -123,9 +123,9 @@ const en: typeof es = {
   shopPage: {
     metaTitle: "Shop",
     metaDescription:
-      "The SURE Disidencia collection: white and grey tees, a black hoodie and a black zip hoodie. Free shipping, always, and cash on delivery.",
+      "The SURE Disidencia collection: white and grey tees, a black hoodie and a black zip hoodie. Free shipping in Bogotá and on any hoodie + tee.",
     kicker: "Collection",
-    intro: "Tees and hoodies. Free shipping across Colombia, always.",
+    intro: "Tees and hoodies. Free shipping in Bogotá, and anywhere in Colombia on a hoodie + tee.",
     piecesLabel: "Pieces",
     lookbook: "Lookbook",
     tapToZoom: "Tap a photo to zoom in",
@@ -169,8 +169,8 @@ const en: typeof es = {
     description: "Description",
     detailsCare: "Details & care",
     shippingTitle: "Shipping & exchanges",
-    shippingText: (days: number) =>
-      `Free shipping, always, to any city in Colombia. Pay cash on delivery, via Nequi or Bre-B key, or confirm your payment with us on WhatsApp. Delivered in ${days} business days or less.`,
+    shippingText: (days: number, fee: string) =>
+      `Free shipping in Bogotá; ${fee} to the rest of Colombia. Get a hoodie + a tee and shipping is free anywhere in Colombia. Pay via Nequi or Bre-B key, or we'll sort it out on WhatsApp. Delivered in ${days} business days or less.`,
     exchangeText: (days: number) =>
       `Didn't fit? Exchange your size within ${days} days of delivery, unworn and with the tags on.`,
     shippingLink: "See shipping & exchanges",
@@ -188,10 +188,10 @@ const en: typeof es = {
     compare: "Compare it with a piece of yours that fits well, measured the same way on a flat surface.",
   },
   selling: {
-    freeShipping: "Free shipping, always",
-    freeShippingNote: "Across Colombia",
-    cashOnDelivery: "Cash on delivery",
-    cashOnDeliveryNote: "Pay when it arrives",
+    bogota: "Free shipping in Bogotá",
+    bogotaNote: (fee: string) => `${fee} to the rest of Colombia`,
+    combo: "Hoodie + tee",
+    comboNote: "Free shipping anywhere in Colombia",
     delivery: (days: number) => `Delivered in ${days} business days or less`,
     deliveryNote: "Tracking number included",
     exchanges: "Easy size exchanges",

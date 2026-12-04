@@ -1,6 +1,7 @@
 import { ShippingPromises } from "@/components/ShippingLayout";
 import { shipping, store, whatsappLink } from "@/lib/config";
 import type { Lang } from "@/lib/i18n";
+import { formatCOP } from "@/lib/format";
 import { pagesCopy } from "@/lib/copy/pages";
 import { shippingCopy } from "@/lib/copy/shipping";
 
@@ -13,7 +14,7 @@ export default function ShippingPage({ lang }: { lang: Lang }) {
       <section>
         <h2>{t.shippingHeading}</h2>
         <p>
-          {t.nationwide} <b>{t.free}</b>
+          {t.nationwide} <b>{t.free(formatCOP(shipping.fee, lang))}</b>
         </p>
         <p>{t.delivery(shipping.deliveryDays)}</p>
       </section>

@@ -4,15 +4,15 @@ import type { PaymentStatus, Provider } from "@/lib/payments";
 
 type Method = "contraentrega" | "transferencia" | "confirmar";
 
-const onlineErrorEs = "No pudimos conectar con el pago en línea. Elige pago contra entrega o inténtalo de nuevo.";
-const onlineErrorEn = "We couldn't reach online payment. Choose cash on delivery or try again.";
+const onlineErrorEs = "No pudimos conectar con el pago en línea. Paga por Nequi o Bre-B, o inténtalo de nuevo.";
+const onlineErrorEn = "We couldn't reach online payment. Pay via Nequi or Bre-B, or try again.";
 
 const es = {
   metaTitle: "Finalizar compra",
   title: "Finalizar compra",
   // Forma de pago tal como aparece en el pedido de WhatsApp
   methodText: {
-    contraentrega: "Contra entrega",
+    contraentrega: "Contraentrega (por coordinar)",
     transferencia: "Transferencia por Nequi o llave Bre-B",
     confirmar: "Que me confirmen el pago por WhatsApp",
   } as Record<Method, string>,
@@ -30,7 +30,7 @@ const es = {
     online: onlineErrorEs,
     // Error de /api/checkout: en español se muestra el mensaje del servidor
     api: (message: string | undefined, _status: number) => message || onlineErrorEs,
-    network: "No pudimos conectar con el pago en línea. Revisa tu conexión o elige pago contra entrega.",
+    network: "No pudimos conectar con el pago en línea. Revisa tu conexión o paga por Nequi o Bre-B.",
   },
   // Pedido de WhatsApp
   order: {
@@ -95,8 +95,8 @@ const es = {
   // Pago
   paymentLegend: "Pago",
   payOnline: (provider: string) => `Pagar en línea con ${provider}`,
-  cod: "Pago contra entrega",
-  codNote: "Pagas cuando el pedido llega a tu puerta.",
+  cod: "Contraentrega",
+  codNote: "Lo coordinamos por WhatsApp según tu ciudad.",
   transfer: "Nequi o llave Bre-B",
   transferNote: "Transfiere sin comisión y nos mandas el comprobante.",
   confirm: "Te confirmamos el pago",
@@ -147,7 +147,7 @@ const en: typeof es = {
   metaTitle: "Checkout",
   title: "Checkout",
   methodText: {
-    contraentrega: "Cash on delivery",
+    contraentrega: "Cash on delivery (to be arranged)",
     transferencia: "Transfer via Nequi or Bre-B key",
     confirmar: "Confirm payment with me on WhatsApp",
   },
@@ -172,7 +172,7 @@ const en: typeof es = {
         : status === 400
           ? "Something in your order doesn't look right. Check your details and try again."
           : onlineErrorEn,
-    network: "We couldn't reach online payment. Check your connection or choose cash on delivery.",
+    network: "We couldn't reach online payment. Check your connection or pay via Nequi or Bre-B.",
   },
   order: {
     greeting: (ref: string) => `Hi SURE, I'm writing from your website. I'd like to place this order (${ref}):`,
@@ -231,7 +231,7 @@ const en: typeof es = {
   paymentLegend: "Payment",
   payOnline: (provider: string) => `Pay online with ${provider}`,
   cod: "Cash on delivery",
-  codNote: "Pay when your order shows up at your door.",
+  codNote: "We'll arrange it on WhatsApp depending on your city.",
   transfer: "Nequi or Bre-B key",
   transferNote: "Transfer with no fees and send us the receipt.",
   confirm: "We'll confirm payment with you",

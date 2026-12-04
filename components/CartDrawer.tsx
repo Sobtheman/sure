@@ -148,7 +148,7 @@ export default function CartDrawer() {
               })}
             </ul>
             <div className="border-t border-line px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
-              <FreeShipping subtotal={cart.subtotal} />
+              <FreeShipping />
               <dl className="mt-4 space-y-2 text-[14px]">
                 <div className="flex justify-between">
                   <dt className="text-muted">{t.subtotal}</dt>
@@ -156,7 +156,7 @@ export default function CartDrawer() {
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-muted">{t.shipping}</dt>
-                  <dd>{cart.shippingFee === 0 ? t.free : formatCOP(cart.shippingFee, lang)}</dd>
+                  <dd>{cart.shippingFee === 0 ? t.free : t.shippingRow(formatCOP(cart.shippingFee, lang))}</dd>
                 </div>
                 <div className="flex justify-between pt-2 text-[16px] font-bold">
                   <dt>{t.total}</dt>
@@ -303,8 +303,18 @@ function Suggestion({ slug, tabIndex, onNavigate }: { slug: string; tabIndex: nu
   );
 }
 
-// Aviso de envío gratis (siempre gratis, sin mínimo)
-export function FreeShipping(_props: { subtotal: number }) {
+// Aviso de envío: gratis en Bogotá o con hoodie + camiseta; si no, qué le falta para el combo.
+// region: departamento elegido en el checkout (en la bolsa todavía no se sabe).
+export function FreeShipping({ region }: { region?: string }) {
   const t = cartCopy[useLang()];
-  return <p className="text-[13px] font-semibold text-burgundy">{t.freeDone}</p>;
+  const cart = useCart();
+  const has = (k: string) => cart.kinds.includes(k);
+  let text: string;
+  if (cart.combo) text = t.comboDone;
+  else if (region === shipping.freeRegion) text = t.bogotaFree;
+  else {
+    const hint = has("hoodie") ? t.addTee : has("camiseta") ? t.addHoodie : t.addCombo;
+    text = region ? hint : `${hint} ${t.bogotaNote}`;
+  }
+  return <p className="text-[13px] font-semibold text-burgundy">{text}</p>;
 }

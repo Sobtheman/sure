@@ -12,9 +12,9 @@ export default function AnnouncementBar() {
   const lang = useLang();
   const t = nav[lang];
   const items = [
-    t.freeShipping,
-    ...(shipping.cashOnDelivery ? [t.cashOnDelivery] : []),
-    t.nationwide,
+    t.bogotaFree,
+    t.comboFree,
+    t.payNequi,
     t.delivery(shipping.deliveryDays),
   ];
   // En el HTML del servidor va una sola tira (los buscadores leen el texto una vez).

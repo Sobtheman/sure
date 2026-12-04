@@ -8,12 +8,12 @@ const es = {
     title: "Envíos y cambios",
     shippingHeading: "Envíos",
     nationwide: "Enviamos a toda Colombia.",
-    free: "El envío es gratis siempre, a cualquier ciudad.",
+    free: (fee: string) => `En Bogotá el envío es gratis. Al resto del país cuesta ${fee}, y es gratis si llevas un hoodie y una camiseta.`,
     delivery: (days: number) =>
       `Tu pedido llega en ${days} días hábiles o menos. Apenas sale, te mandamos el número de guía por WhatsApp para que lo sigas.`,
     paymentHeading: "Pago",
     payment:
-      "Puedes pagar contra entrega: pagas cuando el pedido llega a tu puerta. También puedes transferir por Nequi o a la llave Bre-B, sin comisión. Si prefieres, te confirmamos el pago por WhatsApp antes del envío.",
+      "Pagas por Nequi o a la llave Bre-B, sin comisión, y nos mandas el comprobante por WhatsApp. Si prefieres otra forma de pago, escríbenos y lo coordinamos.",
     exchangeHeading: "Cambios de talla",
     exchange: (days: number) =>
       `¿No te quedó? Cambias la talla dentro de los ${days} días siguientes a la entrega. La prenda debe estar sin uso, sin lavar y con sus etiquetas, y el cambio depende de que haya la talla que necesitas.`,
@@ -61,12 +61,12 @@ const en: typeof es = {
     title: "Shipping & exchanges",
     shippingHeading: "Shipping",
     nationwide: "We ship across Colombia.",
-    free: "Shipping is always free, to any city.",
+    free: (fee: string) => `Shipping is free in Bogotá. To the rest of the country it's ${fee}, and free if you get a hoodie and a tee.`,
     delivery: (days: number) =>
       `Your order is delivered in ${days} business days or less. As soon as it ships, we send you the tracking number on WhatsApp so you can track it.`,
     paymentHeading: "Payment",
     payment:
-      "Pay cash on delivery: you pay when your order reaches your door. You can also transfer via Nequi or to our Bre-B key, with no fees. If you prefer, we can confirm your payment on WhatsApp before it ships.",
+      "Pay via Nequi or to our Bre-B key, with no fees, and send us the receipt on WhatsApp. If you'd rather pay another way, message us and we'll sort it out.",
     exchangeHeading: "Size exchanges",
     exchange: (days: number) =>
       `Didn't fit? Exchange your size within ${days} days of delivery. The piece has to be unworn, unwashed and with its tags on, and the exchange depends on your size being available.`,

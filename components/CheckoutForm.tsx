@@ -5,7 +5,7 @@ import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart";
 import { getProduct } from "@/lib/catalog";
-import { readableKey, store, whatsappLink } from "@/lib/config";
+import { readableKey, shipping, shippingFor, store, whatsappLink } from "@/lib/config";
 import { formatCOP } from "@/lib/format";
 import { Arrow, WhatsApp } from "@/components/icons";
 import { FreeShipping } from "@/components/CartDrawer";
@@ -48,11 +48,14 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
   const c = cartCopy[lang];
   const cart = useCart();
   const [buyer, setBuyer] = useState<Buyer>(empty);
+  // Envío según el departamento elegido: gratis en Bogotá o con hoodie + camiseta; si no, la tarifa nacional
+  const shippingFee = shippingFor(cart.kinds, buyer.region || undefined);
+  const total = cart.subtotal + shippingFee;
   const [errors, setErrors] = useState<Partial<Record<keyof Buyer, string>>>({});
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState("");
-  const [method, setMethod] = useState<Method>(payment ? "online" : "contraentrega");
+  const [method, setMethod] = useState<Method>(payment ? "online" : "transferencia");
   const [manual, setManual] = useState<{ reference: string; text: string; copied: boolean; transfer?: { total: number } } | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [newsletter, setNewsletter] = useState(false);
@@ -116,10 +119,10 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
         body: JSON.stringify({ lines: cart.lines, buyer, reference, method, lang }),
         keepalive: true,
       }).catch(() => {});
-      track("Pedido enviado por WhatsApp", { total: cart.total, pago: checkoutCopy.es.methodText.transferencia });
+      track("Pedido enviado por WhatsApp", { total: total, pago: checkoutCopy.es.methodText.transferencia });
       joinNewsletter();
       setCopiedKey(null);
-      setManual({ reference, text, copied: false, transfer: { total: cart.total } });
+      setManual({ reference, text, copied: false, transfer: { total: total } });
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -136,7 +139,7 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
         keepalive: true,
       }).catch(() => {});
       // Analítica: la forma de pago se registra siempre con el texto en español
-      track("Pedido enviado por WhatsApp", { total: cart.total, pago: checkoutCopy.es.methodText[method] });
+      track("Pedido enviado por WhatsApp", { total: total, pago: checkoutCopy.es.methodText[method] });
       joinNewsletter();
       setManual({ reference, text, copied: false });
       navigator.clipboard?.writeText(text).then(
@@ -180,8 +183,8 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
         const p = getProduct(l.slug, lang)!;
         return t.order.item(p.name, l.size, l.qty, formatCOP(p.price * l.qty, lang));
       }),
-      t.order.shipping(cart.shippingFee === 0 ? c.free : formatCOP(cart.shippingFee, lang)),
-      t.order.total(formatCOP(cart.total, lang)),
+      t.order.shipping(shippingFee === 0 ? c.free : formatCOP(shippingFee, lang)),
+      t.order.total(formatCOP(total, lang)),
       t.order.payment(paymentText),
       "",
       t.order.buyer(buyer.name, buyer.legalId),
@@ -337,7 +340,7 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
 
   const summary = (
     <div>
-      <FreeShipping subtotal={cart.subtotal} />
+      <FreeShipping region={buyer.region} />
       <ul className="mt-2 divide-y divide-line">
         {cart.lines.map((l) => {
           const p = getProduct(l.slug, lang)!;
@@ -369,11 +372,11 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
         </div>
         <div className="flex justify-between">
           <dt className="text-muted">{c.shipping}</dt>
-          <dd>{cart.shippingFee === 0 ? c.free : formatCOP(cart.shippingFee, lang)}</dd>
+          <dd>{shippingFee === 0 ? c.free : formatCOP(shippingFee, lang)}</dd>
         </div>
         <div className="flex justify-between border-t border-line pt-3 text-[17px] font-bold">
           <dt>{c.total}</dt>
-          <dd>{formatCOP(cart.total, lang)}</dd>
+          <dd>{formatCOP(total, lang)}</dd>
         </div>
       </dl>
     </div>
@@ -411,7 +414,7 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
           aria-expanded={summaryOpen}
         >
           <span className="underline underline-offset-4">{summaryOpen ? t.hideSummary : t.showSummary} ({cart.count})</span>
-          <span className="font-bold">{formatCOP(cart.total, lang)}</span>
+          <span className="font-bold">{formatCOP(total, lang)}</span>
         </button>
         {summaryOpen && <div className="px-4 pb-4">{summary}</div>}
       </div>
@@ -475,9 +478,9 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
                   ...(payment
                     ? [{ id: "online", title: t.payOnline(payment.name), note: payment.methods }]
                     : []),
-                  { id: "contraentrega", title: t.cod, note: t.codNote },
                   { id: "transferencia", title: t.transfer, note: t.transferNote },
                   { id: "confirmar", title: t.confirm, note: t.confirmNote },
+                  { id: "contraentrega", title: t.cod, note: t.codNote },
                 ] as { id: Method; title: string; note: string }[]
               ).map((o) => (
                 <label
@@ -547,7 +550,7 @@ export default function CheckoutForm({ payment }: { payment: Payment }) {
                 t.processing
               ) : method === "online" && payment ? (
                 <>
-                  {t.payButton(formatCOP(cart.total, lang), payment.name)} <Arrow />
+                  {t.payButton(formatCOP(total, lang), payment.name)} <Arrow />
                 </>
               ) : method === "transferencia" ? (
                 <>

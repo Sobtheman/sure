@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getProduct, type Size } from "@/lib/catalog";
-import { shippingFor } from "@/lib/config";
+import { hasCombo, shippingFor } from "@/lib/config";
 import { useLang } from "@/components/LangProvider";
 import { cartCopy } from "@/lib/copy/cart";
 
@@ -13,7 +13,9 @@ type CartState = {
   ready: boolean;
   count: number;
   subtotal: number;
-  shippingFee: number;
+  kinds: string[]; // tipos de prenda en la bolsa
+  combo: boolean; // hoodie + camiseta: envío gratis a toda Colombia
+  shippingFee: number; // sin dirección todavía: lo de fuera de Bogotá
   total: number;
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -102,12 +104,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartState>(() => {
     const count = lines.reduce((n, l) => n + l.qty, 0);
     const subtotal = lines.reduce((n, l) => n + (getProduct(l.slug)?.price ?? 0) * l.qty, 0);
-    const shippingFee = shippingFor(subtotal);
+    const kinds = lines.map((l) => getProduct(l.slug)?.kind).filter((k): k is "camiseta" | "hoodie" => !!k);
+    const shippingFee = shippingFor(kinds);
     return {
       lines,
       ready,
       count,
       subtotal,
+      kinds,
+      combo: hasCombo(kinds),
       shippingFee,
       total: subtotal + shippingFee,
       open,

@@ -137,7 +137,7 @@ export default function PurchasePanel({ product }: { product: Product }) {
         </Section>
         <Section title={t.shippingTitle}>
           <p>
-            {t.shippingText(shipping.deliveryDays)}
+            {t.shippingText(shipping.deliveryDays, formatCOP(shipping.fee, lang))}
           </p>
           <p className="mt-3">
             {t.exchangeText(shipping.exchangeDays)}{" "}

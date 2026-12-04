@@ -1,7 +1,9 @@
 /* SURE — datos del negocio. Se cambian aquí y se actualizan en todo el sitio. */
 
-// WhatsApp de pedidos (sin indicativo). Nequi y la llave Bre-B son este mismo número.
+// WhatsApp de pedidos (sin indicativo)
 const PHONE = "3204262765";
+// Nequi y llave Bre-B para los pagos (otro número)
+const PAY = "3138131476";
 
 export const store = {
   name: "SURE",
@@ -17,8 +19,8 @@ export const store = {
   whatsappLabel: readableKey(PHONE),
   // Pago por transferencia (Nequi o llave Bre-B), sin comisión. holder: titular, se muestra solo si no está vacío.
   transfer: {
-    nequi: PHONE,
-    llave: PHONE,
+    nequi: PAY,
+    llave: PAY,
     holder: "",
   },
 };
@@ -50,13 +52,20 @@ export const hero = {
 };
 
 export const shipping = {
-  free: true, // envío gratis siempre, a toda Colombia (todas las prendas pasan de $100.000)
+  fee: 15000, // envío al resto del país
+  freeRegion: "Bogotá D.C.", // dentro de Bogotá el envío es gratis
   deliveryDays: 4, // "Llega en 4 días hábiles o menos"
   exchangeDays: 15, // días para cambio de talla después de la entrega
-  cashOnDelivery: true, // pago contra entrega
 };
 
-// Costo de envío para un subtotal. Lo usan la bolsa y el servidor. Hoy siempre es gratis.
-export function shippingFor(_subtotal: number) {
-  return 0;
+// Combo: un hoodie y una camiseta en el mismo pedido = envío gratis a toda Colombia
+export function hasCombo(kinds: string[]) {
+  return kinds.includes("hoodie") && kinds.includes("camiseta");
+}
+
+// Costo de envío. kinds: tipo de cada prenda del pedido; region: departamento (sin región aún, como fuera de Bogotá).
+// Lo usan la bolsa, el checkout y el servidor.
+export function shippingFor(kinds: string[], region?: string) {
+  if (region === shipping.freeRegion || hasCombo(kinds)) return 0;
+  return shipping.fee;
 }

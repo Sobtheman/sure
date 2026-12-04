@@ -30,14 +30,14 @@ npm run build && npm start
 | Qué | Archivo |
 |---|---|
 | Precios, stock por talla, tabla de medidas, textos y fotos de cada prenda | `lib/catalog.ts` |
-| Envío (gratis siempre, días), pago contra entrega, Nequi / llave Bre-B, WhatsApp, Instagram, TikTok, film | `lib/config.ts` |
+| Envío (tarifa, Bogotá gratis, días), Nequi / llave Bre-B (313 813 1476), WhatsApp, Instagram, TikTok, film | `lib/config.ts` |
 | Colecciones del archivo (año, texto, piezas, fotos) | `lib/archive.ts` |
 | Fotos del lookbook | `lib/lookbook.ts` |
 | Fotos | `public/img/` (el sitio las sirve en AVIF/WebP al tamaño de cada pantalla) |
 | Film del inicio | `public/media/` |
 
 - **Stock:** cada talla tiene 20 unidades provisionales. Con stock real, poner `LOW_STOCK` (en `lib/catalog.ts`) en 3 para mostrar "Últimas unidades". Una talla en 0 se muestra agotada.
-- **Envío gratis siempre:** `shipping.free` y `shippingFor` en `lib/config.ts` (hoy siempre $0). Lo usan la bolsa, el checkout y el servidor.
+- **Envío:** gratis en Bogotá, $15.000 al resto del país y gratis a toda Colombia si el pedido lleva hoodie + camiseta (`shipping` y `shippingFor` en `lib/config.ts`; el tipo de prenda es `kind` en `lib/catalog.ts`). Lo usan la bolsa, el checkout (según el departamento) y el servidor.
 
 ## Film del inicio
 
@@ -50,7 +50,7 @@ npm run build && npm start
 
 ## Pedidos y pagos
 
-Hoy el checkout termina en **WhatsApp** (320 426 2765) con el pedido completo: prendas, tallas, total, datos de envío y forma de pago (contra entrega, transferencia por Nequi o llave Bre-B, o confirmar el pago). Nada se cobra en el sitio. Todos los enlaces de WhatsApp abren con un mensaje listo ("Hola SURE, vengo de la página…").
+Hoy el checkout termina en **WhatsApp** (320 426 2765) con el pedido completo: prendas, tallas, total, datos de envío y forma de pago (transferencia por Nequi o llave Bre-B, confirmar por WhatsApp o contraentrega por coordinar). Nada se cobra en el sitio. Todos los enlaces de WhatsApp abren con un mensaje listo ("Hola SURE, vengo de la página…").
 
 Además, cada pedido llega como copia al correo **sureweareco@gmail.com** (logo, foto de fondo, prendas, total, datos del cliente y botón para escribirle por WhatsApp). Se envía con [Resend](https://resend.com):
 
@@ -67,7 +67,7 @@ Para activar pago en línea (Vercel → Settings → Environment Variables):
 | Wompi | `PAYMENT_PROVIDER=wompi`, `WOMPI_PUBLIC_KEY`, `WOMPI_INTEGRITY_SECRET` |
 | Mercado Pago | `PAYMENT_PROVIDER=mercadopago`, `MP_ACCESS_TOKEN` |
 
-Más `NEXT_PUBLIC_SITE_URL` con el dominio final. Con llaves activas aparece la opción "Pagar en línea" junto a contra entrega. Antes de cobrar de verdad: compra de prueba aprobada, rechazada y pendiente.
+Más `NEXT_PUBLIC_SITE_URL` con el dominio final. Con llaves activas aparece la opción "Pagar en línea" junto a Nequi / Bre-B. Antes de cobrar de verdad: compra de prueba aprobada, rechazada y pendiente.
 
 ### Transferencia (Nequi o llave Bre-B)
 

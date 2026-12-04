@@ -59,7 +59,8 @@ export default function ProductPage({ params }: { params: { lang: string; slug: 
       seller: { "@id": `${absolute("/")}#marca` },
       shippingDetails: {
         "@type": "OfferShippingDetails",
-        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "COP" },
+        // Tarifa al resto del país (en Bogotá y con hoodie + camiseta es gratis)
+        shippingRate: { "@type": "MonetaryAmount", value: shipping.fee, currency: "COP" },
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "CO" },
         deliveryTime: {
           "@type": "ShippingDeliveryTime",

@@ -20,8 +20,14 @@ const es = {
   pickSize: "Elige tu talla",
   sizeOption: (size: string) => `Talla ${size}`,
   addFailed: "No se pudo agregar.",
-  // Barra de envío gratis: "Te faltan $10.000 para el envío gratis."
-  freeDone: "Envío gratis siempre, a toda Colombia.",
+  // Aviso de envío: gratis en Bogotá o con hoodie + camiseta
+  comboDone: "Envío gratis a toda Colombia: llevas hoodie + camiseta.",
+  bogotaFree: "Envío gratis en Bogotá.",
+  addTee: "Suma una camiseta y el envío es gratis a toda Colombia.",
+  addHoodie: "Suma un hoodie y el envío es gratis a toda Colombia.",
+  addCombo: "Hoodie + camiseta: envío gratis a toda Colombia.",
+  bogotaNote: "En Bogotá siempre es gratis.",
+  shippingRow: (fee: string) => `${fee} · gratis en Bogotá`,
   // Motivos de cart.add() cuando no se puede agregar
   sizeSoldOut: "Talla agotada",
   allInBag: (size: string) => `Ya tienes en la bolsa todas las unidades disponibles en talla ${size}.`,
@@ -45,7 +51,13 @@ const en: typeof es = {
   pickSize: "Pick your size",
   sizeOption: (size: string) => `Size ${size}`,
   addFailed: "Couldn't add it.",
-  freeDone: "Free shipping, always, anywhere in Colombia.",
+  comboDone: "Free shipping anywhere in Colombia: you've got a hoodie + a tee.",
+  bogotaFree: "Free shipping in Bogotá.",
+  addTee: "Add a tee and shipping is free anywhere in Colombia.",
+  addHoodie: "Add a hoodie and shipping is free anywhere in Colombia.",
+  addCombo: "Hoodie + tee: free shipping anywhere in Colombia.",
+  bogotaNote: "Always free in Bogotá.",
+  shippingRow: (fee: string) => `${fee} · free in Bogotá`,
   sizeSoldOut: "Size sold out",
   allInBag: (size: string) => `Every available size ${size} is already in your bag.`,
 };
