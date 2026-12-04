@@ -140,11 +140,14 @@
   }
   .reveal,
   .hero-media,
-  .rise,
-  .marquee {
+  .rise {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* La franja sigue corriendo (es la cara de las ofertas), más despacio; se pausa con el cursor */
+  .marquee {
+    animation-duration: 70s;
   }
 }
